@@ -51,9 +51,6 @@
   <link rel="canonical" href="https://food-intelligence-lab.github.io/egbo">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2248%22 font-family=%22system-ui,sans-serif%22 font-weight=%22700%22 fill=%22%231e1b4b%22 text-anchor=%22middle%22 dominant-baseline=%22central%22>EG</text></svg>">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
@@ -79,7 +76,7 @@
     * { box-sizing: border-box; }
 
     body {
-      font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
       color: var(--text-primary);
       line-height: 1.7;
       padding-top: 48px;
@@ -275,6 +272,9 @@
       .content-section { padding: 2.5rem 1rem; }
       .top-nav { justify-content: flex-start; }
     }
+    /* Headings in regular weight; buttons use the page font */
+    h1, h2, h3, .paper-title, .section-title { font-family: inherit; font-weight: 400; font-synthesis: none; }
+    button { font-family: inherit; }
   </style>
 </head>
 <body>
