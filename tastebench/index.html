@@ -45,6 +45,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&text=%CE%B1%CF%81%CF%84%CE%A3&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
@@ -409,9 +410,11 @@
       color: var(--text-secondary);
     }
 
+    .metric-legend dt::after { content: ":"; }
+
     .metric-legend dd {
       display: inline;
-      margin: 0 1rem 0 0;
+      margin: 0 1rem 0 0.3em;
     }
 
     /* BibTeX */
@@ -476,6 +479,14 @@
       .content-section { padding: 2.5rem 1rem; }
       .top-nav { justify-content: flex-start; }
     }
+    /* FSI fonts, loaded from the files fsi.org serves (same settings as fsi.org) */
+    @font-face { font-family: 'FSI Diatype'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/69a207b324fe1b5050d0da50/assets/f23a9852-5b3c-4c22-9867-921b584c1bd6/font.woff2') format('woff2'); }
+    @font-face { font-family: 'FSI Diatype'; font-style: normal; font-weight: 500; font-display: swap; src: url('https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/69a207b324fe1b5050d0da50/assets/27873409-8b20-4bbf-83ab-26d531d1776a/font.woff2') format('woff2'); }
+    @font-face { font-family: 'FSI Diatype'; font-style: normal; font-weight: 700; font-display: swap; src: url('https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/69a207b324fe1b5050d0da50/assets/b3a16eed-2d72-4c45-ab42-63b1a2593e21/font.woff2') format('woff2'); }
+    @font-face { font-family: 'FSI Pressura'; font-style: normal; font-weight: 400; font-display: swap; src: url('https://file.squarespace-cdn.com/content/v2/namespaces/fonts/libraries/69a207b324fe1b5050d0da50/assets/283e867f-8e88-4508-95ed-8894ac56e224/font.woff2') format('woff2'); }
+    body { font-family: 'FSI Diatype', 'Inter', 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; letter-spacing: -0.01em; }
+    h1, h2, h3, .paper-title, .section-title { font-family: 'FSI Pressura', 'Noto Sans', sans-serif; font-weight: 400; letter-spacing: -0.01em; font-synthesis: none; }
+    button { font-family: inherit; letter-spacing: inherit; }
   </style>
 </head>
 <body>
