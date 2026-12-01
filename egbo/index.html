@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="Expert-Guided Bayesian Optimization for Sustainable Protein Design">
+  <meta name="description" content="Expert-Guided Bayesian Optimization (EGBO): an expert (e.g., an LLM or a human) selects a low-dimensional subspace for Bayesian optimization. FormulateBench: 24 sustainable protein formulation tasks. Deployed on two plant-based dairy products, EGBO improves utility by 29% and 26%.">
+  <meta name="keywords" content="FormulateBench, EGBO, Bayesian optimization, sustainable protein, food formulation, LLM, plant-based food, machine learning, expert-guided optimization">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Anna Thomas, Georgios Zaverdinos, Petros Mandalis, Andreas Orfanoudakis, Akihiro Takino, Sohum Patnaik, David J. Kraus, Panos Kostopoulos, Caroline Cotto, Nikos Tsiaparas, Dan Jurafsky, Aadit Patel">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="EGBO">
+  <meta property="og:title" content="Expert-Guided Bayesian Optimization for Sustainable Protein Design">
+  <meta property="og:description" content="Expert-Guided Bayesian Optimization (EGBO): an expert (e.g., an LLM or a human) selects a low-dimensional subspace for Bayesian optimization. FormulateBench: 24 sustainable protein formulation tasks. Deployed on two plant-based dairy products, EGBO improves utility by 29% and 26%.">
+  <meta property="og:url" content="https://food-intelligence-lab.github.io/egbo">
+  <meta property="og:image" content="https://food-intelligence-lab.github.io/egbo/static/images/formulatebench_batched.png">
+  <meta property="og:image:width" content="2200">
+  <meta property="og:image:height" content="865">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Expert-Guided Bayesian Optimization for Sustainable Protein Design">
+  <meta name="twitter:description" content="When should an LLM agent propose experiments directly, delegate them to Bayesian optimization, or select the design space itself and delegate refinement?">
+  <meta name="twitter:image" content="https://food-intelligence-lab.github.io/egbo/static/images/formulatebench_batched.png">
+
+  <!-- Academic Citation Metadata -->
+  <meta name="citation_title" content="Expert-Guided Bayesian Optimization for Sustainable Protein Design">
+  <meta name="citation_author" content="Thomas, Anna">
+  <meta name="citation_author" content="Zaverdinos, Georgios">
+  <meta name="citation_author" content="Mandalis, Petros">
+  <meta name="citation_author" content="Orfanoudakis, Andreas">
+  <meta name="citation_author" content="Takino, Akihiro">
+  <meta name="citation_author" content="Patnaik, Sohum">
+  <meta name="citation_author" content="Kraus, David J.">
+  <meta name="citation_author" content="Kostopoulos, Panos">
+  <meta name="citation_author" content="Cotto, Caroline">
+  <meta name="citation_author" content="Tsiaparas, Nikos">
+  <meta name="citation_author" content="Jurafsky, Dan">
+  <meta name="citation_author" content="Patel, Aadit">
+
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS 2026)">
+  <meta name="citation_arxiv_id" content="2611.40257">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.40257">
+
+  <title>Expert-Guided Bayesian Optimization for Sustainable Protein Design</title>
+
+  <link rel="canonical" href="https://food-intelligence-lab.github.io/egbo">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2248%22 font-family=%22system-ui,sans-serif%22 font-weight=%22700%22 fill=%22%231e1b4b%22 text-anchor=%22middle%22 dominant-baseline=%22central%22>EG</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <style>
+    :root {
+      --primary: #3730a3;
+      --primary-light: #6366f1;
+      --primary-dark: #1e1b4b;
+      --accent: #f59e0b;
+      --bg-hero: #f4f5fa;
+      --bg-light: #f8f9fa;
+      --bg-white: #ffffff;
+      --text-primary: #212529;
+      --text-secondary: #495057;
+      --text-muted: #5a6268;
+      --border: #dee2e6;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-primary);
+      line-height: 1.7;
+      padding-top: 48px;
+    }
+
+    html { scroll-padding-top: 56px; }
+
+    /* Bulma overrides */
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-dark); }
+    strong { color: inherit; }
+
+    code {
+      background: #eef2ff;
+      color: var(--primary-dark);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    .abstract-text p { margin-bottom: 0; }
+
+    .top-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: var(--primary-dark);
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.25rem; padding: 0 1rem; height: 48px; overflow-x: auto;
+    }
+
+    .top-nav a {
+      color: rgba(255,255,255,0.8); text-decoration: none;
+      font-size: 0.82rem; font-weight: 500;
+      padding: 0.35rem 0.65rem; border-radius: 6px;
+      white-space: nowrap; transition: background 0.15s;
+    }
+
+    .top-nav a:hover { background: rgba(255,255,255,0.15); color: #fff; }
+
+    .hero-section { background: var(--bg-hero); padding: 3.5rem 1.5rem 3rem; }
+
+    .paper-title {
+      font-size: 2.4rem; font-weight: 700; color: var(--primary-dark);
+      line-height: 1.2; margin-bottom: 1rem;
+    }
+
+    .author-list { font-size: 1.1rem; margin-bottom: 0.25rem; color: var(--text-primary); font-weight: 500; }
+    .author-list a { color: inherit; text-decoration: none; font-weight: inherit; }
+    .author-list a:hover { text-decoration: underline; color: var(--primary); }
+
+    .affiliations { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+    .venue {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: -0.75rem 0 1.25rem;
+    }
+
+    .link-buttons { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+
+    .link-btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.5rem 1rem; border-radius: 8px; font-size: 0.88rem; font-weight: 500;
+      text-decoration: none; transition: all 0.2s ease;
+      border: 1.5px solid var(--border); background: var(--bg-white); color: var(--text-primary);
+    }
+
+    .link-btn:hover { border-color: var(--primary); color: var(--primary); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+
+    .link-btn.primary { background: var(--primary); color: white; border-color: var(--primary); }
+    .link-btn.primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: white; }
+    .link-btn.disabled { opacity: 0.5; pointer-events: none; }
+
+    .content-section { padding: 3.5rem 1.5rem; }
+    .content-section.alt-bg { background: var(--bg-light); }
+
+    .section-title { font-size: 1.5rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 1.5rem; text-align: center; }
+
+    .abstract-text { max-width: 850px; margin: 0 auto; font-size: 1.05rem; text-align: justify; color: var(--text-secondary); }
+
+    .figure-container { max-width: 950px; margin: 0 auto; text-align: center; }
+
+    .figure-container img { max-width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-md); }
+
+    .figure-caption { margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); max-width: 800px; margin-left: auto; margin-right: auto; }
+    .figure-caption strong { color: var(--text-secondary); }
+
+    .key-numbers {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: 1.25rem; max-width: 950px; margin: 2rem auto;
+    }
+
+    .key-number {
+      text-align: center; padding: 1.5rem 0.75rem;
+      background: var(--bg-white); border-radius: var(--radius);
+      box-shadow: var(--shadow-sm); border: 1px solid var(--border);
+    }
+
+    .key-number .number { font-size: 2rem; font-weight: 700; color: var(--primary); line-height: 1; }
+    .key-number .label { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.4rem; line-height: 1.3; font-weight: 400; }
+
+    .contrib-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: 1.25rem; max-width: 950px; margin: 0 auto;
+    }
+
+    .contrib-card {
+      background: var(--bg-white); border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--border); border-top: 3px solid var(--primary);
+    }
+
+    .contrib-card h3 { font-size: 1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.5rem; }
+    .contrib-card p { font-size: 0.92rem; color: var(--text-secondary); margin: 0; }
+
+    .results-wrapper { max-width: 800px; margin: 0 auto; overflow-x: auto; }
+
+    .results-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+    .results-table thead th {
+      background: var(--primary-dark); color: white; padding: 0.65rem 0.7rem;
+      text-align: left; font-weight: 600; white-space: nowrap;
+    }
+
+    .results-table thead th:first-child { border-radius: 8px 0 0 0; }
+    .results-table thead th:last-child { border-radius: 0 8px 0 0; }
+
+    .results-table tbody td { padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--border); }
+    .results-table tbody tr:hover { background: #eef2ff; }
+    .results-table .best { font-weight: 700; color: var(--primary-dark); }
+    .results-table .group-label { font-style: italic; color: var(--text-muted); font-size: 0.82rem; background: var(--bg-light); }
+
+    .comparison-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: 1.5rem; max-width: 800px; margin: 0 auto;
+    }
+
+    .comparison-card {
+      background: var(--bg-white); border-radius: var(--radius); padding: 1.5rem;
+      box-shadow: var(--shadow-sm); border: 1px solid var(--border); text-align: center;
+    }
+
+    .comparison-card .big-num { font-size: 2.5rem; font-weight: 700; line-height: 1; margin-bottom: 0.3rem; }
+    .comparison-card .subtitle { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; }
+    .comparison-card .detail { font-size: 0.9rem; color: var(--text-secondary); }
+
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: 1.25rem; max-width: 950px; margin: 0 auto;
+    }
+
+    .step-card { background: var(--bg-white); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+
+    .step-card .step-num {
+      display: inline-block; background: var(--primary); color: white;
+      width: 28px; height: 28px; border-radius: 50%; text-align: center;
+      line-height: 28px; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.6rem;
+    }
+
+    .step-card h3 { font-size: 1rem; font-weight: 700; color: var(--primary-dark); margin-bottom: 0.4rem; }
+    .step-card p { font-size: 0.9rem; color: var(--text-secondary); margin: 0; }
+    .step-card a { color: var(--primary); }
+    .step-card code { background: #eef2ff; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.82rem; }
+
+    .bibtex-section { max-width: 800px; margin: 0 auto; }
+
+    .bibtex-block { position: relative; background: #1e293b; border-radius: var(--radius); padding: 1.5rem; overflow-x: auto; }
+    .bibtex-block code { background: none; color: #e2e8f0; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: break-word; padding: 0; }
+
+    .copy-btn {
+      position: absolute; top: 0.75rem; right: 0.75rem;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: #e2e8f0; padding: 0.3rem 0.7rem; border-radius: 6px;
+      cursor: pointer; font-size: 0.78rem; transition: all 0.2s;
+    }
+
+    .copy-btn:hover { background: rgba(255,255,255,0.2); }
+
+    .site-footer {
+      background: var(--primary-dark); color: rgba(255,255,255,0.7);
+      padding: 2rem 1.5rem; text-align: center; font-size: 0.85rem;
+    }
+
+    .site-footer a { color: rgba(255,255,255,0.9); text-decoration: underline; }
+
+    .top-nav a:focus-visible { outline: 2px solid rgba(255,255,255,0.6); outline-offset: 2px; }
+    .copy-btn:focus-visible { outline: 2px solid #e2e8f0; outline-offset: 2px; }
+
+    .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0; }
+
+    @media (max-width: 768px) {
+      .paper-title { font-size: 1.6rem; }
+      .key-numbers { grid-template-columns: repeat(2, 1fr); }
+      .content-section { padding: 2.5rem 1rem; }
+      .top-nav { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<a href="#abstract" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" onfocus="this.style.cssText='position:fixed;top:0;left:0;z-index:9999;padding:8px 16px;background:#fff;color:#000;font-size:1rem;'" onblur="this.style.cssText='position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;'">Skip to content</a>
+
+<nav class="top-nav" aria-label="Page sections">
+  <a href="#abstract">Abstract</a>
+  <a href="#contributions">Contributions</a>
+  <a href="#formulatebench">FormulateBench</a>
+  <a href="#deployment">Deployment</a>
+  <a href="#vs-human">vs. Human</a>
+  <a href="#bibtex">BibTeX</a>
+</nav>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero-section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-10 has-text-centered">
+        <h1 class="paper-title">
+          Expert-Guided Bayesian Optimization for Sustainable Protein Design
+        </h1>
+
+        <p style="font-size:1.05rem;color:var(--text-secondary);max-width:700px;margin:0 auto 1.25rem;line-height:1.5;">
+          We study whether an LLM agent should propose experiments directly, delegate them to Bayesian optimization (BO), or select the design space itself and delegate refinement.
+        </p>
+
+        <div class="author-list">
+          <a href="https://cs.stanford.edu/~thomasat/" target="_blank" rel="noopener noreferrer">Anna Thomas</a><sup>1,2</sup>,
+          Georgios Zaverdinos<sup>3</sup>,
+          Petros Mandalis<sup>3</sup>,
+          Andreas Orfanoudakis<sup>3</sup>,
+          Akihiro Takino<sup>3</sup>,
+          Sohum Patnaik<sup>2</sup>,
+          David J. Kraus<sup>3</sup>,
+          Panos Kostopoulos<sup>3</sup>,
+          Caroline Cotto<sup>4</sup>,
+          Nikos Tsiaparas<sup>3</sup>,
+          <a href="https://web.stanford.edu/~jurafsky/" target="_blank" rel="noopener noreferrer">Dan Jurafsky</a><sup>1</sup>,
+          Aadit Patel<sup>5</sup>
+        </div>
+
+        <div class="affiliations">
+          <sup>1</sup>Stanford Computer Science &nbsp;&middot;&nbsp;
+          <sup>2</sup><a href="https://www.fsi.org/food-intel-lab" target="_blank" rel="noopener noreferrer">Food Intelligence Lab</a> &nbsp;&middot;&nbsp;
+          <sup>3</sup><a href="https://proxyfoods.ai/" target="_blank" rel="noopener noreferrer">Proxy Foods AI</a> &nbsp;&middot;&nbsp;
+          <sup>4</sup><a href="https://www.nectar.org/" target="_blank" rel="noopener noreferrer">NECTAR</a> &nbsp;&middot;&nbsp;
+          <sup>5</sup>Bayes &amp; Gambit
+        </div>
+
+        <div class="venue">NeurIPS 2026</div>
+
+        <div class="link-buttons">
+          <a class="link-btn primary" href="https://arxiv.org/abs/2611.40257" target="_blank" rel="noopener noreferrer">
+            <i class="ai ai-arxiv" aria-hidden="true"></i> Paper (arXiv)
+          </a>
+          <a class="link-btn" href="https://github.com/Food-Intelligence-Lab/egbo" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github" aria-hidden="true"></i> Code
+          </a>
+          <a class="link-btn" href="https://github.com/thomasat/food_opt/releases/latest" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-download" aria-hidden="true"></i> Download EGBO Tool
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TEASER: FIGURE 2 ============ -->
+<section class="content-section" aria-label="FormulateBench results figure">
+  <div class="container">
+    <div class="figure-container">
+      <img src="static/images/formulatebench_batched.png"
+           alt="FormulateBench in the batched setting (10 batches of 3 recipes, Claude Opus 4.7 as the LLM). Mean normalized distance (lower is better) over 24 categories versus batch, (a) without noise and (b) with Gaussian noise sigma = 0.15. EGBO (LLM-selected ingredients + BO) ends lowest in both panels: about 0.34 without noise and 0.48 with noise. The unrestricted and fixed-support iterative LLM baselines, TuRBO, vanilla BO and random search end higher."
+           loading="eager">
+      <p class="figure-caption">
+        <strong>FormulateBench in our target setting</strong> of 10 batches of 3 recipes with Claude Opus 4.7 as the LLM, (a) without and (b) with Gaussian observation noise.
+        Curves show the mean over 24 categories of the true normalized distance of each method&rsquo;s recommended recipe (lower is better);
+        the shaded region shows a 95% confidence interval across categories for EGBO (lighter for other methods).
+        EGBO and the conventional baselines average 10 seeds per category; each iterative LLM arm is one trajectory per category.
+        Results with other LLMs, one-recipe-at-a-time results with all baselines, and other noise levels are in the paper&rsquo;s appendix.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABSTRACT ============ -->
+<section class="content-section alt-bg" id="abstract">
+  <div class="container">
+    <h2 class="section-title">Abstract</h2>
+    <div class="abstract-text">
+      <p>
+        Agentic laboratories give LLM agents control of experiments, alongside scientific tools such as optimizers and code execution.
+        How should such systems choose the next experiment? We study whether an LLM agent should propose experiments directly,
+        delegate them to Bayesian optimization (BO), or select the design space itself and delegate refinement. We formalize the
+        third option as <strong>Expert-Guided Bayesian Optimization (EGBO)</strong>, in which an expert (e.g., an LLM or a human)
+        selects a low-dimensional subspace for BO and may adaptively expand it over time. We decompose EGBO&rsquo;s suboptimality
+        into a <em>selection gap</em> and an <em>optimization gap</em>, and characterize the coverage&ndash;dimension tradeoff
+        governing when expert guidance helps. To support <em>in silico</em> prototyping before costly laboratory work, we introduce
+        <strong>FormulateBench</strong>, a suite of 24 sustainable protein formulation tasks. In batched experiments that mirror our
+        laboratory deployment, EGBO outperforms conventional BO. The strongest LLMs match EGBO without noise but underperform it
+        under noise, even when told the noise level. When deployed to optimize two plant-based dairy products, EGBO improves utility,
+        as assessed by a trained human panel, by 29% and 26% in 10 batched iterations each. In a comparison with a professional
+        food scientist given the same time budget, EGBO reached a best observed utility of 0.992, vs. 0.850 for the food scientist.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEY NUMBERS ============ -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title">At a Glance</h2>
+    <div class="key-numbers">
+      <div class="key-number">
+        <div class="number">24</div>
+        <div class="label">Sustainable protein formulation<br>tasks in FormulateBench<br>(14 meat, 10 dairy)</div>
+      </div>
+      <div class="key-number">
+        <div class="number">0.48</div>
+        <div class="label">EGBO normalized distance, noisy batched setting<br>(vs. 0.68 direct LLM optimization;<br>lower is better)</div>
+      </div>
+      <div class="key-number">
+        <div class="number">29% / 26%</div>
+        <div class="label">Utility improvement on<br>plant-based yogurt / cottage cheese<br>(10 batched iterations each)</div>
+      </div>
+      <div class="key-number">
+        <div class="number">0.992</div>
+        <div class="label">EGBO best observed utility<br>(vs. 0.850 for a professional<br>food scientist)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTRIBUTIONS ============ -->
+<section class="content-section alt-bg" id="contributions">
+  <div class="container">
+    <h2 class="section-title">Contributions</h2>
+    <div class="contrib-grid">
+      <div class="contrib-card">
+        <h3>A formal division of labor between expert and optimizer</h3>
+        <p>
+          We formalize EGBO, in which an expert selects a subspace and BO optimizes within it, optionally expanding the subspace over time.
+          We decompose EGBO&rsquo;s error into a selection gap, the expert&rsquo;s responsibility, and an optimization gap, BO&rsquo;s responsibility,
+          and we measure both throughout the paper. On a controlled synthetic benchmark (Hartmann6 embedded in 200 dimensions), expert guidance
+          helps only when the expert&rsquo;s recall is high and false positives are rare, and a weak expert can do worse than random search.
+        </p>
+      </div>
+      <div class="contrib-card">
+        <h3>FormulateBench and when to delegate to an optimizer</h3>
+        <p>
+          To support evaluating formulation methods before costly laboratory work, we introduce FormulateBench, 24 plant-based formulation tasks
+          (14 meat, 10 dairy) grounded in real nutritional targets. We implement the three strategies (direct iterative LLM optimization,
+          conventional BO, and EGBO) as fixed pipelines. For every LLM tested, most of the error in its first recipe comes from the concentrations
+          rather than the choice of ingredients, which is precisely the part that BO refines in EGBO. In our target setting of batched, noisy
+          experiments, EGBO outperforms conventional BO and outperforms direct LLM optimization with all three LLMs tested, significantly for two.
+          Without noise, the strongest LLMs match EGBO. Given code execution, none of three LLM agents ran a BO loop, even when told that BoTorch
+          was installed, and most runs fit no model of their data at all.
+        </p>
+      </div>
+      <div class="contrib-card">
+        <h3>Real-world deployment and human comparison</h3>
+        <p>
+          We deploy LLM-guided EGBO with <a href="https://proxyfoods.ai/" target="_blank" rel="noopener noreferrer">Proxy Foods AI</a> to optimize two plant-based dairy products, improving sensory utility, as assessed by a
+          trained human panel, by 29% and 26% in 10 iterations. In a comparison with a professional food scientist given the same laboratory time,
+          EGBO reached a best observed utility of 0.992, vs. 0.850.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMULATEBENCH ============ -->
+<section class="content-section" id="formulatebench">
+  <div class="container">
+    <h2 class="section-title">FormulateBench</h2>
+    <div class="abstract-text">
+      <p>
+        FormulateBench has 24 tasks (14 meat, 10 dairy) in which the goal is to select plant-based ingredients and concentrations to match an
+        animal product&rsquo;s nutritional profile. The objective is z-score RMSE over eight nutrients, computed from
+        <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a>. All methods use the same filtered
+        pools of 106 meat or 90 dairy ingredients drawn from <a href="https://www.nectar.org/" target="_blank" rel="noopener noreferrer">NECTAR</a>. The problem&rsquo;s mathematical structure (non-negative least squares)
+        guarantees an optimum with at most 9 ingredients under the simplex constraint.
+      </p>
+      <p style="margin-top:0.75rem;">
+        In the target setting of 10 batches of 3 recipes with noisy evaluations, both iterative LLM arms stop improving after the first batch,
+        and telling the LLM the noise level does not help. EGBO keeps improving and ends below direct LLM optimization (0.48 vs. 0.68;
+        19/24 categories, p &lt; 0.001, Wilcoxon signed-rank). It also outperforms vanilla BO and TuRBO, on 21/24 and 22/24 categories,
+        respectively. Without noise, EGBO also reaches the lowest distance after 30 evaluations, 0.34, compared with 0.44 for direct LLM
+        optimization (19/24 categories, p &lt; 0.001) and 0.51&ndash;0.52 for TuRBO and vanilla BO. With GPT-6.1 Sol or Gemini 4 Argon as
+        the LLM, direct LLM optimization matches EGBO without noise (differences not significant). Under noise, it falls behind for
+        GPT-6.1 Sol (18/24, p &lt; 0.001) but not significantly for Gemini 4 Argon (15/24, p = 0.12).
+      </p>
+      <p style="margin-top:0.75rem;">
+        Together, these results suggest a division of labor: the LLM is most reliable at choosing what to vary, and BO at determining how much.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REAL-WORLD DEPLOYMENT ============ -->
+<section class="content-section alt-bg" id="deployment">
+  <div class="container">
+    <h2 class="section-title">Real-World Deployment: Sustainable Dairy Formulation</h2>
+
+    <div class="abstract-text" style="margin-bottom:2rem;">
+      <p>
+        We deploy EGBO in two real-world sustainable protein applications in partnership with <a href="https://proxyfoods.ai/" target="_blank" rel="noopener noreferrer">Proxy Foods AI</a>, each in our target setting of
+        batched experiments with noisy panel evaluations. Proxy has developed a commercially available, LLM-based agentic framework,
+        which we denote Food Scientist Agent (FSA) and use as the expert in EGBO. From Proxy&rsquo;s ingredient database
+        (N &asymp; 88,000), FSA performed one-shot variable selection, selecting d = 7 active ingredients for yogurt and d = 9 for cottage cheese.
+        In both cases, the total laboratory budget was T = 10 iterations of 3 recipes each (30 total recipes), prepared under standardized
+        protocols and scored by a trained sensory panel on a 0 to 15 scale.
+      </p>
+    </div>
+
+    <div class="results-wrapper">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Sensory attributes</th>
+            <th>Baseline utility</th>
+            <th>Best observed utility</th>
+            <th>Improvement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Plant-based yogurt</strong></td>
+            <td>Consistency, Creaminess, Tanginess, Uniformity</td>
+            <td>0.767</td>
+            <td>0.992</td>
+            <td>29%</td>
+          </tr>
+          <tr>
+            <td><strong>Plant-based cottage cheese</strong></td>
+            <td>Homogeneity, Dispersion Phase, Slipperiness, Sourness, Dairy, Off-Notes</td>
+            <td>0.776*</td>
+            <td>0.975*</td>
+            <td>26%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="figure-caption" style="margin-top:1rem;">
+      <strong>Scalar utility.</strong> For each attribute j, with panel score s<sub>j</sub>(x), target t<sub>j</sub>, m attributes and
+      scale maximum S<sub>max</sub>, utility is f(x) = (1/m) &Sigma;<sub>j</sub> (1 &minus; |s<sub>j</sub>(x) &minus; t<sub>j</sub>| / S<sub>max</sub>),
+      which lies in [0, 1] with 1 for an exact match.
+      *In the cottage cheese campaign, the six attribute weights were entered as w<sub>j</sub> = 0.17 (summing to 1.02) rather than 1/6,
+      so cottage cheese utilities are on that scale, with a maximum of 1.02. Rescaling to w<sub>j</sub> = 1/6 gives a baseline of 0.761 and
+      a best of 0.956, the same 26% improvement.
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:2rem;justify-content:center;align-items:center;max-width:950px;margin:2.5rem auto 0;">
+      <div style="flex:1 1 380px;">
+        <div class="results-wrapper">
+          <table class="results-table">
+            <caption class="sr-only">Plant-based yogurt per-attribute results</caption>
+            <thead>
+              <tr><th>Attribute</th><th>Target</th><th>Baseline</th><th>Best</th><th>Error before</th><th>Error after</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Consistency</td><td>12</td><td>5</td><td>12</td><td>7</td><td>0</td></tr>
+              <tr><td>Creaminess</td><td>5</td><td>3</td><td>5</td><td>2</td><td>0</td></tr>
+              <tr><td>Tanginess</td><td>5</td><td>10</td><td>5</td><td>5</td><td>0</td></tr>
+              <tr><td>Uniformity</td><td>13</td><td>13</td><td>12.5</td><td>0</td><td>0.5</td></tr>
+              <tr><td><strong>Utility f(x)</strong></td><td>1.000</td><td>0.767</td><td>0.992</td><td>0.233</td><td>0.008</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="figure-caption" style="margin-top:0.75rem;">
+          Overall utility of the plant-based yogurt, as assessed by the median scores of a trained panel of five participants, improved 29% relative to baseline.
+        </p>
+      </div>
+      <div class="figure-container" style="flex:0 1 300px;margin:0;">
+        <img src="static/images/best_yogurt.jpg" alt="Photo of the best plant-based yogurt formulation, from iteration 7, recipe 3." loading="lazy">
+        <p class="figure-caption" style="margin-top:0.75rem;">Best plant-based yogurt formulation (iteration 7, recipe 3).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EGBO VS HUMAN ============ -->
+<section class="content-section" id="vs-human">
+  <div class="container">
+    <h2 class="section-title">EGBO vs. Human Food Scientist</h2>
+
+    <div class="abstract-text" style="margin-bottom:2rem;">
+      <p>
+        We compare EGBO with a professional human food scientist (HFS) on the yogurt task. HFS had prior experience in recipe formulation but
+        no prior experience specifically with plant-based dairy, to avoid the situation of HFS simply reproducing a suitable recipe from memory.
+        This mirrors the setting of a company entering a new product category rather than reproducing a known recipe. HFS had unrestricted
+        internet and literature access, and did not have access to EGBO&rsquo;s suggestions or results.
+      </p>
+      <p style="margin-top:0.75rem;">
+        We report two comparisons under the same approximate laboratory time (40 hours). In the workflow comparison, HFS develops a yogurt from
+        scratch and reaches utility 0.850, while EGBO (FSA selection plus BO) reaches 0.992. The same-start comparison isolates refinement.
+        From FSA&rsquo;s recipe (0.767), HFS reaches 0.867 and BO reaches 0.992.
+      </p>
+    </div>
+
+    <div class="comparison-grid">
+      <div class="comparison-card">
+        <div class="big-num" style="color: var(--primary);">0.992</div>
+        <div class="subtitle">EGBO (FSA + BO)</div>
+        <div class="detail">Started from FSA&rsquo;s recipe (0.767),<br>peaked at 0.992 by iteration 7</div>
+      </div>
+      <div class="comparison-card">
+        <div class="big-num" style="color: var(--text-muted);">0.850</div>
+        <div class="subtitle">Human Food Scientist</div>
+        <div class="detail">Developed from scratch,<br>29 trials over ~40 hours</div>
+      </div>
+    </div>
+
+    <div class="results-wrapper" style="margin-top:2rem;">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Start</th>
+            <th>Best</th>
+            <th>Relative Gain</th>
+            <th>Lab time</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-label"><td colspan="5">Experiment 1: Overall workflow</td></tr>
+          <tr>
+            <td>HFS from scratch</td>
+            <td>&ndash;</td>
+            <td>0.850</td>
+            <td>&ndash;</td>
+            <td>~40 h</td>
+          </tr>
+          <tr>
+            <td>EGBO: FSA + BO</td>
+            <td>0.767</td>
+            <td>0.992</td>
+            <td>+17% vs. HFS</td>
+            <td>~40 h</td>
+          </tr>
+          <tr class="group-label"><td colspan="5">Experiment 2: Same-start refinement</td></tr>
+          <tr>
+            <td>HFS refinement</td>
+            <td>0.767</td>
+            <td>0.867</td>
+            <td>&ndash;</td>
+            <td>~40 h</td>
+          </tr>
+          <tr>
+            <td>BO refinement</td>
+            <td>0.767</td>
+            <td>0.992</td>
+            <td>+14% vs. HFS</td>
+            <td>~40 h</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="figure-caption" style="margin-top:1rem;">
+      <strong>Human comparison on plant-based yogurt.</strong> We first compare the overall workflows under the same approximate laboratory
+      time budget; the same-start comparison isolates the refinement step. EGBO&rsquo;s refinement includes two initial space-filling batches.
+    </p>
+
+    <div class="figure-container" style="margin-top:2rem;">
+      <img src="static/images/experiment2_egbo_vs_hfs.png"
+           alt="Experiment 2: total utility score per iteration for EGBO (best in batch of 3) and HFS (1 recipe per iteration), with best-so-far lines. EGBO reaches 0.992 by iteration 7; HFS reaches 0.867 by iteration 10."
+           loading="lazy">
+      <p class="figure-caption">
+        <strong>Experiment 2: EGBO vs. HFS</strong>, both optimizing the same starting recipe (f(x<sup>(0)</sup>) = 0.767) over 10 iterations.
+        EGBO proposes 3 recipes per iteration; HFS produces 1. EGBO reaches 0.992 by iteration 7, while HFS reaches 0.867 by iteration 10, a 14.4% gap.
+      </p>
+    </div>
+
+    <div class="abstract-text" style="margin-top:2rem;">
+      <p>
+        EGBO allows <em>parallelism</em>: it proposes a batch of 3 recipes per iteration, all of which can be prepared and evaluated in a single
+        laboratory session, whereas HFS&rsquo;s sequential reasoning requires one-at-a-time execution. EGBO is also more <em>consistent</em>.
+        HFS&rsquo;s trajectory shows regressions (iterations 4&ndash;5 and 8 in Experiment 2), whereas EGBO&rsquo;s GP surrogate maintains a
+        global model, which may reduce such backsliding.
+      </p>
+      <p style="margin-top:0.75rem;font-size:0.92rem;">
+        <em>Limitations: each campaign is a single run, compared with one food scientist but not with direct LLM optimization. The best
+        utilities of both EGBO and the food scientist are maxima over single panel evaluations, which are biased upward, more so for
+        EGBO&rsquo;s 30 recipes.</em>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ BIBTEX ============ -->
+<section class="content-section" id="bibtex">
+  <div class="container">
+    <h2 class="section-title">BibTeX</h2>
+    <div class="bibtex-section">
+      <div class="bibtex-block">
+        <button class="copy-btn" onclick="copyBibtex()" aria-label="Copy BibTeX citation to clipboard"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+        <code id="bibtex-text">@inproceedings{thomas2026egbo,
+  title     = {Expert-Guided {Bayesian} Optimization for
+               Sustainable Protein Design},
+  author    = {Thomas, Anna and Zaverdinos, Georgios and
+               Mandalis, Petros and Orfanoudakis, Andreas and
+               Takino, Akihiro and Patnaik, Sohum and
+               Kraus, David J. and Kostopoulos, Panos and
+               Cotto, Caroline and Tsiaparas, Nikos and
+               Jurafsky, Dan and Patel, Aadit},
+  booktitle = {Advances in Neural Information Processing Systems
+               (NeurIPS)},
+  year      = {2026},
+  eprint    = {2611.40257},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2611.40257}
+}</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <strong>Correspondence:</strong> <a href="mailto:thomasat@cs.stanford.edu">Anna Thomas</a> (thomasat@cs.stanford.edu)
+      <br><br>
+      This page was built using the
+      <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>,
+      licensed under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+    </p>
+  </div>
+</footer>
+
+<script>
+function copyBibtex() {
+  var text = document.getElementById('bibtex-text').textContent;
+  var btn = document.querySelector('.copy-btn');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      showCopied(btn);
+    }).catch(function() {
+      fallbackCopy(text, btn);
+    });
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+
+function fallbackCopy(text, btn) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showCopied(btn);
+  } catch (e) {
+    btn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i> Failed';
+    setTimeout(function() { btn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy'; }, 2000);
+  }
+  document.body.removeChild(ta);
+}
+
+function showCopied(btn) {
+  btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+  setTimeout(function() { btn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy'; }, 2000);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="title" content="TasteBench: Multimodal Benchmark for Sensory Prediction">
+  <meta name="description" content="A multimodal benchmark and privacy-preserving competition for sensory prediction, spanning food-level ranking (21K+ human evaluations, 215 products) and molecular taste classification (15K molecules).">
+  <meta name="keywords" content="TasteBench, sensory prediction, sustainable protein, food science, multimodal benchmark, molecular taste, plant-based food, machine learning">
+  <meta name="author" content="Anna T. Thomas, Sohum Patnaik, Caroline Cotto, Benjamin Sanchez-Lengeling">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TasteBench">
+  <meta property="og:title" content="TasteBench: Multimodal Benchmark for Sensory Prediction, from Molecules to Sustainable Foods">
+  <meta property="og:description" content="A multimodal benchmark and privacy-preserving competition for sensory prediction. 21K+ human evaluations, 215 plant-based products, 15K flavor molecules.">
+  <meta property="og:url" content="https://food-intelligence-lab.github.io/tastebench">
+  <meta property="og:image" content="https://food-intelligence-lab.github.io/tastebench/static/images/tastebench_overview.jpg">
+  <meta property="og:image:width" content="2000">
+  <meta property="og:image:height" content="1124">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="TasteBench: Multimodal Benchmark for Sensory Prediction">
+  <meta name="twitter:description" content="A multimodal benchmark for sensory prediction in sustainable protein discovery.">
+  <meta name="twitter:image" content="https://food-intelligence-lab.github.io/tastebench/static/images/tastebench_overview.jpg">
+
+  <!-- Academic Citation Metadata -->
+  <meta name="citation_title" content="TasteBench: Multimodal Benchmark for Sensory Prediction, from Molecules to Sustainable Foods">
+  <meta name="citation_author" content="Thomas, Anna T.">
+  <meta name="citation_author" content="Patnaik, Sohum">
+  <meta name="citation_author" content="Cotto, Caroline">
+  <meta name="citation_author" content="Sanchez-Lengeling, Benjamin">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_conference_title" content="Advances in Neural Information Processing Systems (NeurIPS 2026), Evaluations and Datasets Track">
+  <meta name="citation_arxiv_id" content="2610.02599">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.02599">
+
+  <title>TasteBench: Multimodal Benchmark for Sensory Prediction</title>
+
+  <link rel="canonical" href="https://food-intelligence-lab.github.io/tastebench">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text x=%2250%22 y=%2255%22 font-size=%2248%22 font-family=%22system-ui,sans-serif%22 font-weight=%22700%22 fill=%22%231b4332%22 text-anchor=%22middle%22 dominant-baseline=%22central%22>TB</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+  <style>
+    :root {
+      --primary: #2c6e49;
+      --primary-light: #4c956c;
+      --primary-dark: #1b4332;
+      --accent: #d4a373;
+      --bg-hero: #f6f8f4;
+      --bg-light: #f8f9fa;
+      --bg-white: #ffffff;
+      --text-primary: #212529;
+      --text-secondary: #495057;
+      --text-muted: #5a6268;
+      --border: #dee2e6;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Noto Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text-primary);
+      line-height: 1.7;
+      padding-top: 48px;
+    }
+
+    html { scroll-padding-top: 56px; }
+
+    /* Bulma overrides */
+    a { color: var(--primary); }
+    a:hover { color: var(--primary-dark); }
+    strong { color: inherit; }
+
+    code {
+      background: #eef2e6;
+      color: var(--primary-dark);
+      padding: 0.15em 0.4em;
+      border-radius: 4px;
+      font-size: 0.88em;
+    }
+
+    /* Navbar */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.25rem;
+      padding: 0 1rem;
+      height: 48px;
+      overflow-x: auto;
+    }
+
+    .top-nav a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 0.35rem 0.65rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+
+    .top-nav a:hover {
+      background: rgba(255,255,255,0.15);
+      color: #fff;
+    }
+
+    .top-nav a:focus-visible { outline: 2px solid rgba(255,255,255,0.6); outline-offset: 2px; }
+
+    /* Hero */
+    .hero-section {
+      background: var(--bg-hero);
+      padding: 3.5rem 1.5rem 3rem;
+    }
+
+    .paper-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .paper-title .sc {
+      font-variant: small-caps;
+      letter-spacing: 0.02em;
+    }
+
+    .author-list {
+      font-size: 1.1rem;
+      margin-bottom: 0.25rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .author-list a {
+      color: inherit;
+      text-decoration: none;
+      font-weight: inherit;
+    }
+
+    .author-list a:hover { text-decoration: underline; color: var(--primary); }
+
+    .affiliations {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .venue {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin: -0.75rem 0 1.25rem;
+    }
+
+    .link-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      border: 1.5px solid var(--border);
+      background: var(--bg-white);
+      color: var(--text-primary);
+    }
+
+    .link-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+      transform: translateY(-1px);
+    }
+
+    .link-btn.primary {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .link-btn.primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: white;
+    }
+
+    .link-btn.disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      cursor: default;
+    }
+
+    /* Sections */
+    .content-section {
+      padding: 3.5rem 1.5rem;
+    }
+
+    .content-section.alt-bg {
+      background: var(--bg-light);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    /* Abstract */
+    .abstract-text {
+      max-width: 850px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      text-align: justify;
+      color: var(--text-secondary);
+    }
+
+    .abstract-text p { margin-bottom: 0; }
+
+    /* Figures */
+    .figure-container {
+      max-width: 950px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .figure-container img {
+      max-width: 100%;
+      height: auto;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+    }
+
+    .figure-caption {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .figure-caption strong { color: var(--text-secondary); }
+
+    /* Key numbers */
+    .key-numbers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin: 2rem auto;
+    }
+
+    .key-number {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .key-number .number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+
+    .key-number .label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.4rem;
+      line-height: 1.3;
+      font-weight: 400;
+    }
+
+    /* Tasks */
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+      gap: 1.5rem;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .task-card {
+      background: var(--bg-white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--border);
+    }
+
+    .task-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .task-card p {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+    }
+
+    .task-card .task-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: var(--primary);
+      font-weight: 500;
+      font-size: 0.9rem;
+      text-decoration: none;
+    }
+
+    .task-card .task-link:hover { text-decoration: underline; }
+
+    /* Results table */
+    .results-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      overflow-x: auto;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    .results-table thead th {
+      background: var(--primary-dark);
+      color: white;
+      padding: 0.65rem 0.7rem;
+      text-align: left;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .results-table thead th:first-child { border-radius: 8px 0 0 0; }
+    .results-table thead th:last-child { border-radius: 0 8px 0 0; }
+
+    .results-table tbody td {
+      padding: 0.5rem 0.7rem;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .results-table tbody tr:hover { background: #f0fdf4; }
+
+    .results-table .group-label {
+      font-style: italic;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      background: var(--bg-light);
+    }
+
+    .results-table .best { font-weight: 700; }
+    .results-table .ci { color: var(--text-secondary); font-size: 0.78rem; }
+    .results-table .ref-row td { background: #f0fdf4; font-style: italic; }
+    .results-table tbody tr.ref-row:hover td { background: #e2f5e9; }
+    .results-table tbody tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+    .results-table tbody tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+
+    .metric-legend {
+      max-width: 920px;
+      margin: 1rem auto 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .metric-legend dt {
+      display: inline;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .metric-legend dd {
+      display: inline;
+      margin: 0 1rem 0 0;
+    }
+
+    /* BibTeX */
+    .bibtex-section { max-width: 800px; margin: 0 auto; }
+
+    .bibtex-block {
+      position: relative;
+      background: #1e293b;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      overflow-x: auto;
+    }
+
+    .bibtex-block code {
+      background: none;
+      color: #e2e8f0;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-wrap: break-word;
+      padding: 0;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #e2e8f0;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      transition: all 0.2s;
+    }
+
+    .copy-btn:hover { background: rgba(255,255,255,0.2); }
+    .copy-btn:focus-visible { outline: 2px solid #e2e8f0; outline-offset: 2px; }
+
+    /* Footer */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .site-footer a {
+      color: rgba(255,255,255,0.9);
+      text-decoration: underline;
+    }
+
+    .sr-only { position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .paper-title { font-size: 1.6rem; }
+      .key-numbers { grid-template-columns: repeat(2, 1fr); }
+      .content-section { padding: 2.5rem 1rem; }
+      .top-nav { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Skip nav -->
+<a href="#abstract" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" onfocus="this.style.cssText='position:fixed;top:0;left:0;z-index:9999;padding:8px 16px;background:#fff;color:#000;font-size:1rem;'" onblur="this.style.cssText='position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;'">Skip to content</a>
+
+<!-- ============ NAVBAR ============ -->
+<nav class="top-nav" aria-label="Page sections">
+  <a href="#abstract">Abstract</a>
+  <a href="#human-baseline">Human Baseline</a>
+  <a href="#results">Results</a>
+  <a href="#tasks">Tasks</a>
+  <a href="#bibtex">BibTeX</a>
+</nav>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero-section">
+  <div class="container">
+    <div class="columns is-centered">
+      <div class="column is-10 has-text-centered">
+        <h1 class="paper-title">
+          <span class="sc">TasteBench</span>: Multimodal Benchmark for Sensory Prediction, from Molecules to Sustainable Foods
+        </h1>
+
+        <p style="font-size:1.05rem;color:var(--text-secondary);max-width:700px;margin:0 auto 1.25rem;line-height:1.5;">
+          A multimodal benchmark and privacy-preserving competition for sensory prediction in plant-based foods, built on 21K+ human evaluations across 215 products.
+        </p>
+
+        <div class="author-list">
+          <a href="https://cs.stanford.edu/~thomasat/" target="_blank" rel="noopener noreferrer">Anna T. Thomas</a><sup>1,2*</sup>,
+          Sohum Patnaik<sup>2*</sup>,
+          Caroline Cotto<sup>3</sup>,
+          <a href="https://beangoben.github.io/" target="_blank" rel="noopener noreferrer">Benjamin Sanchez-Lengeling</a><sup>4</sup>
+        </div>
+
+        <div class="affiliations">
+          <sup>1</sup>Stanford Computer Science &nbsp;&middot;&nbsp;
+          <sup>2</sup><a href="https://www.fsi.org/food-intel-lab" target="_blank" rel="noopener noreferrer">Food Intelligence Lab</a> &nbsp;&middot;&nbsp;
+          <sup>3</sup><a href="https://www.nectar.org/" target="_blank" rel="noopener noreferrer">NECTAR</a> &nbsp;&middot;&nbsp;
+          <sup>4</sup>University of Toronto Chemical Engineering
+          <br><sup>*</sup>These authors contributed equally.
+        </div>
+
+        <div class="venue">NeurIPS 2026 &middot; Evaluations &amp; Datasets Track &middot; Spotlight</div>
+
+        <div class="link-buttons">
+          <a class="link-btn primary" href="https://arxiv.org/abs/2610.02599" target="_blank" rel="noopener noreferrer">
+            <i class="ai ai-arxiv" aria-hidden="true"></i> Paper (arXiv)
+          </a>
+          <a class="link-btn" href="https://github.com/Food-Intelligence-Lab/tastebench" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github" aria-hidden="true"></i> Code
+          </a>
+          <a class="link-btn" href="https://www.kaggle.com/competitions/tastebench-challenge-2026" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-kaggle" aria-hidden="true"></i> Food-Level Task
+          </a>
+          <a class="link-btn" href="https://www.kaggle.com/competitions/molecular-taste-classification-2026/overview" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-kaggle" aria-hidden="true"></i> Molecular Task
+          </a>
+          <a class="link-btn" href="https://dashboard.palateinsights.com/taste-of-the-industry" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-chart-bar" aria-hidden="true"></i> NECTAR Dashboard
+          </a>
+          <a class="link-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdYXkB1yEOt_gMBrnHIpHv_xX9peh5NS1kdbfuY8-6-77kSug/viewform?usp=preview" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-database" aria-hidden="true"></i> Request Product Identities
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OVERVIEW FIGURE ============ -->
+<section class="content-section" aria-label="Overview figure">
+  <div class="container">
+    <div class="figure-container">
+      <img src="static/images/tastebench_overview.jpg"
+           alt="TasteBench overview. Multimodal inputs (ingredients, nutrition, appearance, chemical) feed models (LLMs, supervised, ensembles). Tasks: food-level ranking over 935 within-category pairs, and molecular taste classification (sweet, bitter, sour, umami, n/a). Integrated datasets: NECTAR (21K+ evaluations, 215 plant-based products, 24 categories), Taste Like (unlabeled products for privacy), FoodAtlas (285K food, chemical, part triplets), FartDB (15K molecules). Benchmarking on Kaggle: median panelist .650, best model .661, performance ceiling .825."
+           loading="eager">
+      <p class="figure-caption">
+        <strong>Overview of TasteBench</strong>, a multimodal benchmark built on 21k+ human evaluations across 215 plant-based foods in 24 product categories, and 15K flavor molecules.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABSTRACT ============ -->
+<section class="content-section alt-bg" id="abstract">
+  <div class="container">
+    <h2 class="section-title">Abstract</h2>
+    <div class="abstract-text">
+      <p>
+        Sustainable protein discovery lacks the fast computational proxies, analogous to
+        molecular docking or density functional theory, that accelerate drug and materials
+        discovery. Evaluating whether a novel food tastes like its animal-based target
+        requires expensive human sensory panels, bottlenecking the design-build-test loop.
+        We introduce <strong>TasteBench</strong>, a multimodal benchmark and privacy-preserving competition for
+        sensory prediction, spanning two tasks: a food-level ranking task built on 21K+
+        human evaluations across 215 plant-based foods in 24 product categories, yielding 935 within-category ranking pairs, and a
+        supporting molecular-level taste classification task over 15K flavor molecules.
+        To enable rigorous interpretation of model performance, we characterize the
+        ground truth: inter-rater agreement among panelists is low (Krippendorff&rsquo;s
+        &alpha; = .077), and the split-half reliability ceiling of panel-aggregated rankings
+        is .825, establishing the range within which ML systems on this benchmark
+        should be assessed. We evaluate baselines across four input modalities; on
+        the same pairs panelists rated, the best model achieves .661 pairwise accuracy,
+        competitive with the median individual panelist (.650), and .683 across all within-category pairs.
+        TasteBench provides the evaluation infrastructure and baselines for measuring progress on computational screening for sustainable protein discovery.
+        Our code is available at <a href="https://github.com/Food-Intelligence-Lab/tastebench/" target="_blank" rel="noopener noreferrer">https://github.com/Food-Intelligence-Lab/tastebench/</a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KEY NUMBERS ============ -->
+<section class="content-section">
+  <div class="container">
+    <h2 class="section-title">At a Glance</h2>
+    <div class="key-numbers">
+      <div class="key-number">
+        <div class="number">21K+</div>
+        <div class="label">Human sensory evaluations</div>
+      </div>
+      <div class="key-number">
+        <div class="number">215</div>
+        <div class="label">Plant-based products<br>across 24 categories</div>
+      </div>
+      <div class="key-number">
+        <div class="number">15K</div>
+        <div class="label">Flavor molecules<br>with taste labels</div>
+      </div>
+      <div class="key-number">
+        <div class="number">.661</div>
+        <div class="label">Best model accuracy<br>on within-block pairs<br>(median panelist: .650)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HUMAN BASELINE ============ -->
+<section class="content-section alt-bg" id="human-baseline">
+  <div class="container">
+    <h2 class="section-title">Ground Truth Reliability and Human Performance</h2>
+    <div class="abstract-text" style="margin-bottom:2rem;">
+      <p>
+        To interpret model performance, we benchmark against human panelists. <a href="https://www.nectar.org/" target="_blank" rel="noopener noreferrer">NECTAR</a> recruits untrained
+        consumer panelists using a balanced incomplete block design: each panelist rates a subset of products
+        within a category per session, across two sessions on separate days. We compute each panelist&rsquo;s
+        pairwise ranking accuracy against the leave-one-out panel mean, restricted to the products they rated.
+        The median panelist achieves .650 accuracy (IQR .50&ndash;.75, n = 627), with low inter-rater agreement
+        (Krippendorff&rsquo;s &alpha; = .077). To compare on the same pair set, we evaluate our best model on
+        within-block pairs, where it achieves .661, exceeding the median panelist by 1.1 pp; on all
+        within-category pairs, it achieves .683, matching approximately k* &asymp; 2 panelists (p &lt; .001).
+        The split-half reliability of the panel mean ranking (.825) represents an approximate ceiling for model performance.
+      </p>
+    </div>
+    <div class="figure-container">
+      <img src="static/images/panel_size_curve.png"
+           alt="Pairwise ranking accuracy of the median human panel as a function of the number of panelists k, rising from about .61 at k = 1 to about .95 at k = 75. Horizontal lines mark the best model on within-block pairs (.661), the best model on all pairs (.683), split-half reliability (.825), and chance (.5). The best model crosses the panel curve at k* = 2."
+           loading="lazy">
+    </div>
+    <div class="results-wrapper" style="max-width:560px;margin-top:1.5rem;">
+      <table class="results-table">
+        <caption class="sr-only">Human-panelist baseline</caption>
+        <thead>
+          <tr><th>Method</th><th>Pairwise Acc. [95% CI]</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group-label"><td colspan="2">Evaluated on within-block pairs</td></tr>
+          <tr><td>Individual panelist (median)</td><td>.650&dagger;</td></tr>
+          <tr><td>Panel of 3</td><td>.685 <span class="ci">[.640,.725]</span></td></tr>
+          <tr><td>Panel of 5</td><td>.725 <span class="ci">[.686,.760]</span></td></tr>
+          <tr><td>Best model (within-block)</td><td>.661 <span class="ci">[.604,.716]</span></td></tr>
+          <tr class="group-label"><td colspan="2">Evaluated on all within-category pairs</td></tr>
+          <tr><td>Best model (all pairs)</td><td>.683 <span class="ci">[.653,.740]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figure-caption">
+      <strong>Models perform competitively with small human panels.</strong> Pairwise accuracy vs. panel size (top) and discrete comparison (table).
+      Pairwise ranking accuracy is measured against the leave-one-out panel mean on within-block pairs. The meaningful band for models runs from .650 (median panelist) to .825 (split-half reliability ceiling). n = 627 panelists, 4,664 panelist-block observations.
+      &dagger;IQR: 0.50&ndash;0.75 across 4,664 panelist-block observations.
+    </p>
+  </div>
+</section>
+
+<!-- ============ RESULTS TABLE ============ -->
+<section class="content-section" id="results">
+  <div class="container">
+    <h2 class="section-title">Baseline Results</h2>
+    <div class="results-wrapper">
+      <table class="results-table">
+        <caption class="sr-only">Food-level similarity prediction baseline results</caption>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>Pw. Acc.</th>
+            <th>&rho;<sub>S</sub></th>
+            <th>&tau;<sub>K</sub></th>
+            <th>R@1</th>
+            <th>R@2</th>
+            <th>R@3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="group-label"><td colspan="7">Zero-shot baselines</td></tr>
+          <tr>
+            <td>Gemini 3.1 Pro</td>
+            <td>.654&dagger; <span class="ci">[.619,.713]</span></td>
+            <td>.370&dagger; <span class="ci">[.250,.509]</span></td>
+            <td>.298&dagger; <span class="ci">[.179,.409]</span></td>
+            <td>.271&dagger; <span class="ci">[.167,.424]</span></td>
+            <td><strong>.514</strong> <span class="ci">[.476,.701]</span></td>
+            <td>.578&dagger; <span class="ci">[.491,.786]</span></td>
+          </tr>
+          <tr>
+            <td>Qwen 3.5 397B</td>
+            <td>.630&dagger; <span class="ci">[.591,.688]</span></td>
+            <td>.320&dagger; <span class="ci">[.203,.459]</span></td>
+            <td>.255&dagger; <span class="ci">[.141,.365]</span></td>
+            <td>.229&dagger; <span class="ci">[.132,.354]</span></td>
+            <td>.354&dagger; <span class="ci">[.215,.483]</span></td>
+            <td>.500&dagger; <span class="ci">[.375,.656]</span></td>
+          </tr>
+          <tr>
+            <td>MMRF (cosine)</td>
+            <td>.574 <span class="ci">[.528,.635]</span></td>
+            <td>.212&dagger; <span class="ci">[.077,.380]</span></td>
+            <td>.151&dagger; <span class="ci">[.023,.278]</span></td>
+            <td>.208&dagger; <span class="ci">[.104,.323]</span></td>
+            <td>.292 <span class="ci">[.135,.396]</span></td>
+            <td>.333 <span class="ci">[.181,.379]</span></td>
+          </tr>
+          <tr>
+            <td>MMRF (L2)</td>
+            <td>.571 <span class="ci">[.524,.632]</span></td>
+            <td>.202&dagger; <span class="ci">[.064,.358]</span></td>
+            <td>.153&dagger; <span class="ci">[.031,.277]</span></td>
+            <td>.222&dagger; <span class="ci">[.104,.335]</span></td>
+            <td>.403&dagger; <span class="ci">[.285,.576]</span></td>
+            <td>.542&dagger; <span class="ci">[.438,.729]</span></td>
+          </tr>
+          <tr class="group-label"><td colspan="7">Supervised (leave-one-out CV)</td></tr>
+          <tr>
+            <td>Ridge</td>
+            <td>.579 <span class="ci">[.534,.632]</span></td>
+            <td>.160 <span class="ci">[.028,.302]</span></td>
+            <td>.115&dagger; <span class="ci">[&minus;.005,.226]</span></td>
+            <td>.250&dagger; <span class="ci">[.181,.435]</span></td>
+            <td>.292 <span class="ci">[.118,.396]</span></td>
+            <td>.542&dagger; <span class="ci">[.493,.749]</span></td>
+          </tr>
+          <tr>
+            <td>Bradley&ndash;Terry</td>
+            <td>.610&dagger; <span class="ci">[.571,.661]</span></td>
+            <td>.266&dagger; <span class="ci">[.156,.402]</span></td>
+            <td>.178&dagger; <span class="ci">[.064,.287]</span></td>
+            <td>.250&dagger; <span class="ci">[.181,.422]</span></td>
+            <td>.292 <span class="ci">[.125,.396]</span></td>
+            <td>.375 <span class="ci">[.187,.458]</span></td>
+          </tr>
+          <tr>
+            <td>Hierarchical BT</td>
+            <td>.613&dagger; <span class="ci">[.570,.670]</span></td>
+            <td>.228&dagger; <span class="ci">[.098,.383]</span></td>
+            <td>.165&dagger; <span class="ci">[.043,.283]</span></td>
+            <td><strong>.333</strong> <span class="ci">[.271,.526]</span></td>
+            <td>.500&dagger; <span class="ci">[.424,.742]</span></td>
+            <td><strong>.667</strong> <span class="ci">[.622,.854]</span></td>
+          </tr>
+          <tr>
+            <td>Kernel RankSVM</td>
+            <td>.618&dagger; <span class="ci">[.579,.674]</span></td>
+            <td>.288&dagger; <span class="ci">[.168,.438]</span></td>
+            <td>.206&dagger; <span class="ci">[.088,.321]</span></td>
+            <td>.167 <span class="ci">[.040,.250]</span></td>
+            <td>.292 <span class="ci">[.115,.396]</span></td>
+            <td>.417 <span class="ci">[.196,.521]</span></td>
+          </tr>
+          <tr>
+            <td>LightGBM</td>
+            <td>.558 <span class="ci">[.509,.615]</span></td>
+            <td>.136 <span class="ci">[&minus;.003,.293]</span></td>
+            <td>.092&dagger; <span class="ci">[&minus;.032,.219]</span></td>
+            <td>.292&dagger; <span class="ci">[.250,.438]</span></td>
+            <td>.333&dagger; <span class="ci">[.208,.491]</span></td>
+            <td>.458&dagger; <span class="ci">[.333,.646]</span></td>
+          </tr>
+          <tr class="group-label"><td colspan="7">Ensembles of Bradley&ndash;Terry and Gemini 3.1 Pro</td></tr>
+          <tr>
+            <td>NNLS (BT+Gemini)</td>
+            <td><strong>.683</strong> <span class="ci">[.654,.740]</span></td>
+            <td><strong>.417</strong> <span class="ci">[.314,.550]</span></td>
+            <td><strong>.322</strong> <span class="ci">[.211,.427]</span></td>
+            <td>.292&dagger; <span class="ci">[.188,.451]</span></td>
+            <td>.500&dagger; <span class="ci">[.424,.693]</span></td>
+            <td>.542&dagger; <span class="ci">[.385,.688]</span></td>
+          </tr>
+          <tr>
+            <td>Rank avg.</td>
+            <td>.671&dagger; <span class="ci">[.641,.725]</span></td>
+            <td>.398&dagger; <span class="ci">[.293,.537]</span></td>
+            <td>.304&dagger; <span class="ci">[.192,.409]</span></td>
+            <td>.264&dagger; <span class="ci">[.182,.427]</span></td>
+            <td>.361&dagger; <span class="ci">[.211,.486]</span></td>
+            <td>.521&dagger; <span class="ci">[.375,.677]</span></td>
+          </tr>
+          <tr>
+            <td>Mean</td>
+            <td>.623&dagger; <span class="ci">[.587,.675]</span></td>
+            <td>.310&dagger; <span class="ci">[.201,.443]</span></td>
+            <td>.216&dagger; <span class="ci">[.102,.321]</span></td>
+            <td>.167 <span class="ci">[.035,.250]</span></td>
+            <td>.375&dagger; <span class="ci">[.260,.549]</span></td>
+            <td>.417 <span class="ci">[.219,.500]</span></td>
+          </tr>
+          <tr class="group-label"><td colspan="7">Reference</td></tr>
+          <tr>
+            <td>Random (analytical)</td>
+            <td>.500</td>
+            <td>.000</td>
+            <td>.000</td>
+            <td>.121</td>
+            <td>.242</td>
+            <td>.363</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="figure-caption" style="margin-top:1rem;">
+      <strong>Ensembles of supervised models and LLMs outperform the median human panelist.</strong>
+      Ranking metrics on 215 NECTAR plant-based products (935 within-category pairs; LOOCV) with 95% BCa CIs.
+      <strong>Bold</strong> = best in column; &dagger; = CI overlaps the leader (no significant difference at 95%).
+    </p>
+
+    <dl class="metric-legend">
+      <dt>Pw. Acc.</dt><dd>Pairwise ranking accuracy over the 935 within-category pairs. Products are ranked by their mean panelist-rated similarity to the animal-based counterpart. Three pairs with tied panel means are scored as 0.5.</dd>
+      <dt>&rho;<sub>S</sub>, &tau;<sub>K</sub></dt><dd>Spearman and Kendall rank correlation (weighted by number of products per category).</dd>
+      <dt>R@k</dt><dd>Fraction of categories where the true best product is in the top k predictions (macro-averaged).</dd>
+      <dt>CI</dt><dd>95% BCa bootstrap confidence intervals (10,000 resamples, stratified by category).</dd>
+    </dl>
+
+  </div>
+</section>
+
+<!-- ============ BENCHMARK TASKS ============ -->
+<section class="content-section alt-bg" id="tasks">
+  <div class="container">
+    <h2 class="section-title">Benchmark Tasks</h2>
+    <div class="tasks-grid">
+      <div class="task-card">
+        <h3>Food-Level Similarity Prediction</h3>
+        <p>
+          Given a set of plant-based products in the same category, rank them by their mean panelist-rated similarity to the animal-based counterpart.
+          The data come from NECTAR&rsquo;s 2025 Taste of the Industry report (121 plant-based meats across 14 categories, evaluated by 2,684 omnivores)
+          and 2026 Taste of the Industry report (94 dairy-free products across 10 categories, evaluated by 2,183 omnivores and vegetarians):
+          215 products across 24 categories, giving 935 within-category ranking pairs.
+        </p>
+        <p>
+          Features span multiple cost tiers: ingredient text, nutrition, and molecular composition (via the FoodAtlas knowledge graph and
+          <a href="https://github.com/fart-lab/fart" target="_blank" rel="noopener noreferrer">FART</a> embeddings) require no physical product,
+          while appearance (<a href="https://arxiv.org/abs/2508.10104" target="_blank" rel="noopener noreferrer">DINOv3</a> image embeddings)
+          requires making and photographing the product. The test-only Kaggle competition preserves the privacy of participating brands.
+        </p>
+        <a class="task-link" href="https://www.kaggle.com/competitions/tastebench-challenge-2026" target="_blank" rel="noopener noreferrer">
+          Compete on Kaggle <i class="fas fa-arrow-right" style="font-size:0.8rem;" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="task-card">
+        <h3>Molecular Taste Classification</h3>
+        <p>
+          Given a canonical SMILES string, predict whether the molecule is sweet, bitter, sour, umami, or undefined. Uses
+          <a href="https://github.com/fart-lab/fart/tree/main/dataset" target="_blank" rel="noopener noreferrer">FartDB</a>,
+          15,025 canonicalized small molecules curated from six public sources, evaluated on the 2,254-molecule held-out test split.
+          The Kaggle competition is fully public.
+        </p>
+        <p>
+          Three molecular encoders (FART, a D-MPNN, and ChemBERTa-2) span .84&ndash;.90 on the molecular task, yet downstream food-level pairwise accuracy
+          is statistically indistinguishable across them. This decoupling suggests that molecular taste classification is a limited proxy for the
+          compound interactions that drive product-level preferences.
+        </p>
+        <a class="task-link" href="https://www.kaggle.com/competitions/molecular-taste-classification-2026/overview" target="_blank" rel="noopener noreferrer">
+          Compete on Kaggle <i class="fas fa-arrow-right" style="font-size:0.8rem;" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ============ BIBTEX ============ -->
+<section class="content-section" id="bibtex">
+  <div class="container">
+    <h2 class="section-title">BibTeX</h2>
+    <div class="bibtex-section">
+      <div class="bibtex-block">
+        <button class="copy-btn" onclick="copyBibtex()" aria-label="Copy BibTeX citation to clipboard"><i class="fas fa-copy" aria-hidden="true"></i> Copy</button>
+        <code id="bibtex-text">@inproceedings{thomas2026tastebench,
+  title     = {{TasteBench}: Multimodal Benchmark for Sensory
+               Prediction, from Molecules to Sustainable Foods},
+  author    = {Thomas, Anna T. and Patnaik, Sohum and
+               Cotto, Caroline and Sanchez-Lengeling, Benjamin},
+  booktitle = {Advances in Neural Information Processing Systems
+               (NeurIPS), Evaluations and Datasets Track},
+  year      = {2026},
+  eprint    = {2610.02599},
+  archivePrefix = {arXiv},
+  url       = {https://arxiv.org/abs/2610.02599}
+}</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <p>
+      <strong>Correspondence:</strong> <a href="mailto:thomasat@cs.stanford.edu">Anna T. Thomas</a> (thomasat@cs.stanford.edu)
+      <br><br>
+      This page was built using the
+      <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank" rel="noopener noreferrer">Academic Project Page Template</a>,
+      licensed under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>.
+    </p>
+  </div>
+</footer>
+
+<script>
+function copyBibtex() {
+  var text = document.getElementById('bibtex-text').textContent;
+  var btn = document.querySelector('.copy-btn');
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() {
+      showCopied(btn);
+    }).catch(function() {
+      fallbackCopy(text, btn);
+    });
+  } else {
+    fallbackCopy(text, btn);
+  }
+}
+
+function fallbackCopy(text, btn) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showCopied(btn);
+  } catch (e) {
+    btn.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i> Failed';
+    setTimeout(function() {
+      btn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy';
+    }, 2000);
+  }
+  document.body.removeChild(ta);
+}
+
+function showCopied(btn) {
+  btn.innerHTML = '<i class="fas fa-check" aria-hidden="true"></i> Copied!';
+  setTimeout(function() {
+    btn.innerHTML = '<i class="fas fa-copy" aria-hidden="true"></i> Copy';
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
