@@ -177,6 +177,13 @@
       justify-content: center;
     }
 
+    /* Two rows of links: the work, then the benchmark and data. On narrow screens they flow together. */
+    .link-rows { display: flex; flex-direction: column; gap: 0.5rem; }
+    @media (max-width: 980px) {
+      .link-rows { flex-direction: row; flex-wrap: wrap; justify-content: center; }
+      .link-rows .link-buttons { display: contents; }
+    }
+
     .link-btn {
       display: inline-flex;
       align-items: center;
@@ -526,13 +533,19 @@
 
         <div class="venue">NeurIPS 2026 &middot; Evaluations &amp; Datasets Track &middot; Spotlight</div>
 
+        <div class="link-rows">
         <div class="link-buttons">
           <a class="link-btn primary" href="https://arxiv.org/abs/2610.02599" target="_blank" rel="noopener noreferrer">
             <i class="ai ai-arxiv" aria-hidden="true"></i> Paper (arXiv)
           </a>
+          <a class="link-btn" href="https://foodsysteminnovations.substack.com/p/ai-can-see-and-hear-can-it-learn" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-newspaper" aria-hidden="true"></i> Blog Post
+          </a>
           <a class="link-btn" href="https://github.com/Food-Intelligence-Lab/tastebench" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-github" aria-hidden="true"></i> Code
           </a>
+        </div>
+        <div class="link-buttons">
           <a class="link-btn" href="https://www.kaggle.com/competitions/tastebench-challenge-2026" target="_blank" rel="noopener noreferrer">
             <i class="fab fa-kaggle" aria-hidden="true"></i> Food-Level Task
           </a>
@@ -545,6 +558,7 @@
           <a class="link-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdYXkB1yEOt_gMBrnHIpHv_xX9peh5NS1kdbfuY8-6-77kSug/viewform?usp=preview" target="_blank" rel="noopener noreferrer">
             <i class="fas fa-database" aria-hidden="true"></i> Request Product Identities
           </a>
+        </div>
         </div>
       </div>
     </div>
