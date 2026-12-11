@@ -6,7 +6,7 @@
 
   <meta name="title" content="TasteBench: Multimodal Benchmark for Sensory Prediction">
   <meta name="description" content="A multimodal benchmark and privacy-preserving competition for sensory prediction, spanning food-level ranking (21K+ human evaluations, 215 products) and molecular taste classification (15K molecules).">
-  <meta name="keywords" content="TasteBench, sensory prediction, sustainable protein, food science, multimodal benchmark, molecular taste, plant-based food, machine learning">
+  <meta name="keywords" content="TasteBench, sensory prediction, sustainable protein, food science, multimodal benchmark, molecular taste, machine learning">
   <meta name="author" content="Anna T. Thomas, Sohum Patnaik, Caroline Cotto, Benjamin Sanchez-Lengeling">
   <meta name="robots" content="index, follow">
 
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TasteBench">
   <meta property="og:title" content="TasteBench: Multimodal Benchmark for Sensory Prediction, from Molecules to Sustainable Foods">
-  <meta property="og:description" content="A multimodal benchmark and privacy-preserving competition for sensory prediction. 21K+ human evaluations, 215 plant-based products, 15K flavor molecules.">
+  <meta property="og:description" content="A multimodal benchmark and privacy-preserving competition for sensory prediction. 21K+ human evaluations, 215 sustainable protein products, 15K flavor molecules.">
   <meta property="og:url" content="https://food-intelligence-lab.github.io/tastebench">
   <meta property="og:image" content="https://food-intelligence-lab.github.io/tastebench/static/images/tastebench_overview.jpg">
   <meta property="og:image:width" content="2000">
@@ -513,7 +513,7 @@
         </h1>
 
         <p style="font-size:1.05rem;color:var(--text-secondary);max-width:700px;margin:0 auto 1.25rem;line-height:1.5;">
-          A multimodal benchmark and privacy-preserving competition for sensory prediction in plant-based foods, built on 21K+ human evaluations across 215 products.
+          A multimodal benchmark and privacy-preserving competition for sensory prediction in sustainable proteins, built on 21K+ human evaluations across 215 products.
         </p>
 
         <div class="author-list">
@@ -570,10 +570,10 @@
   <div class="container">
     <div class="figure-container">
       <img src="static/images/tastebench_overview.jpg"
-           alt="TasteBench overview. Multimodal inputs (ingredients, nutrition, appearance, chemical) feed models (LLMs, supervised, ensembles). Tasks: food-level ranking over 935 within-category pairs, and molecular taste classification (sweet, bitter, sour, umami, n/a). Integrated datasets: NECTAR (21K+ evaluations, 215 plant-based products, 24 categories), Taste Like (unlabeled products for privacy), FoodAtlas (285K food, chemical, part triplets), FartDB (15K molecules). Benchmarking on Kaggle: median panelist .650, best model .661, performance ceiling .825."
+           alt="TasteBench overview. Multimodal inputs (ingredients, nutrition, appearance, chemical) feed models (LLMs, supervised, ensembles). Tasks: food-level ranking over 935 within-category pairs, and molecular taste classification (sweet, bitter, sour, umami, n/a). Integrated datasets: NECTAR (21K+ evaluations, 215 sustainable protein products, 24 categories), Taste Like (unlabeled products for privacy), FoodAtlas (285K food, chemical, part triplets), FartDB (15K molecules). Benchmarking on Kaggle: median panelist .650, best model .661, performance ceiling .825."
            loading="eager">
       <p class="figure-caption">
-        <strong>Overview of TasteBench</strong>, a multimodal benchmark built on 21k+ human evaluations across 215 plant-based foods in 24 product categories, and 15K flavor molecules.
+        <strong>Overview of TasteBench</strong>, a multimodal benchmark built on 21k+ human evaluations across 215 sustainable protein foods in 24 product categories, and 15K flavor molecules.
       </p>
     </div>
   </div>
@@ -591,7 +591,7 @@
         requires expensive human sensory panels, bottlenecking the design-build-test loop.
         We introduce <strong>TasteBench</strong>, a multimodal benchmark and privacy-preserving competition for
         sensory prediction, spanning two tasks: a food-level ranking task built on 21K+
-        human evaluations across 215 plant-based foods in 24 product categories, yielding 935 within-category ranking pairs, and a
+        human evaluations across 215 sustainable protein foods in 24 product categories, yielding 935 within-category ranking pairs, and a
         supporting molecular-level taste classification task over 15K flavor molecules.
         To enable rigorous interpretation of model performance, we characterize the
         ground truth: inter-rater agreement among panelists is low (Krippendorff&rsquo;s
@@ -618,7 +618,7 @@
       </div>
       <div class="key-number">
         <div class="number">215</div>
-        <div class="label">Plant-based products<br>across 24 categories</div>
+        <div class="label">Sustainable protein products<br>across 24 categories</div>
       </div>
       <div class="key-number">
         <div class="number">15K</div>
@@ -825,7 +825,7 @@
 
     <p class="figure-caption" style="margin-top:1rem;">
       <strong>Ensembles of supervised models and LLMs outperform the median human panelist.</strong>
-      Ranking metrics on 215 NECTAR plant-based products (935 within-category pairs; LOOCV) with 95% BCa CIs.
+      Ranking metrics on 215 NECTAR sustainable protein products (935 within-category pairs; LOOCV) with 95% BCa CIs.
       <strong>Bold</strong> = best in column; &dagger; = CI overlaps the leader (no significant difference at 95%).
     </p>
 
@@ -847,8 +847,8 @@
       <div class="task-card">
         <h3>Food-Level Similarity Prediction</h3>
         <p>
-          Given a set of plant-based products in the same category, rank them by their mean panelist-rated similarity to the animal-based counterpart.
-          The data come from NECTAR&rsquo;s 2025 Taste of the Industry report (121 plant-based meats across 14 categories, evaluated by 2,684 omnivores)
+          Given a set of sustainable protein products in the same category, rank them by their mean panelist-rated similarity to the animal-based counterpart.
+          The data come from NECTAR&rsquo;s 2025 Taste of the Industry report (121 meat alternatives across 14 categories, evaluated by 2,684 omnivores)
           and 2026 Taste of the Industry report (94 dairy-free products across 10 categories, evaluated by 2,183 omnivores and vegetarians):
           215 products across 24 categories, giving 935 within-category ranking pairs.
         </p>
