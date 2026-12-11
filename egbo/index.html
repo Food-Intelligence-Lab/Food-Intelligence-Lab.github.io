@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <meta name="title" content="Expert-Guided Bayesian Optimization for Sustainable Protein Design">
-  <meta name="description" content="Expert-Guided Bayesian Optimization (EGBO): an expert (e.g., an LLM or a human) selects a low-dimensional subspace for Bayesian optimization. FormulateBench: 24 sustainable protein formulation tasks. Deployed on two plant-based dairy products, EGBO improves utility by 29% and 26%.">
-  <meta name="keywords" content="FormulateBench, EGBO, Bayesian optimization, sustainable protein, food formulation, LLM, plant-based food, machine learning, expert-guided optimization">
+  <meta name="description" content="Expert-Guided Bayesian Optimization (EGBO): an expert (e.g., an LLM or a human) selects a low-dimensional subspace for Bayesian optimization. FormulateBench: 24 sustainable protein formulation tasks. Deployed on two dairy-free products, EGBO improves utility by 29% and 26%.">
+  <meta name="keywords" content="FormulateBench, EGBO, Bayesian optimization, sustainable protein, food formulation, LLM, machine learning, expert-guided optimization">
   <meta name="robots" content="index, follow">
   <meta name="author" content="Anna Thomas, Georgios Zaverdinos, Petros Mandalis, Andreas Orfanoudakis, Akihiro Takino, Sohum Patnaik, David J. Kraus, Panos Kostopoulos, Caroline Cotto, Nikos Tsiaparas, Dan Jurafsky, Aadit Patel">
 
@@ -14,7 +14,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="EGBO">
   <meta property="og:title" content="Expert-Guided Bayesian Optimization for Sustainable Protein Design">
-  <meta property="og:description" content="Expert-Guided Bayesian Optimization (EGBO): an expert (e.g., an LLM or a human) selects a low-dimensional subspace for Bayesian optimization. FormulateBench: 24 sustainable protein formulation tasks. Deployed on two plant-based dairy products, EGBO improves utility by 29% and 26%.">
+  <meta property="og:description" content="Expert-Guided Bayesian Optimization (EGBO): an expert (e.g., an LLM or a human) selects a low-dimensional subspace for Bayesian optimization. FormulateBench: 24 sustainable protein formulation tasks. Deployed on two dairy-free products, EGBO improves utility by 29% and 26%.">
   <meta property="og:url" content="https://food-intelligence-lab.github.io/egbo">
   <meta property="og:image" content="https://food-intelligence-lab.github.io/egbo/static/images/formulatebench_batched.png">
   <meta property="og:image:width" content="2200">
@@ -382,7 +382,7 @@
         governing when expert guidance helps. To support <em>in silico</em> prototyping before costly laboratory work, we introduce
         <strong>FormulateBench</strong>, a suite of 24 sustainable protein formulation tasks. In batched experiments that mirror our
         laboratory deployment, EGBO outperforms conventional BO. The strongest LLMs match EGBO without noise but underperform it
-        under noise, even when told the noise level. When deployed to optimize two plant-based dairy products, EGBO improves utility,
+        under noise, even when told the noise level. When deployed to optimize two dairy-free products, EGBO improves utility,
         as assessed by a trained human panel, by 29% and 26% in 10 batched iterations each. In a comparison with a professional
         food scientist given the same time budget, EGBO reached a best observed utility of 0.992, vs. 0.850 for the food scientist.
       </p>
@@ -405,7 +405,7 @@
       </div>
       <div class="key-number">
         <div class="number">29% / 26%</div>
-        <div class="label">Utility improvement on<br>plant-based yogurt / cottage cheese<br>(10 batched iterations each)</div>
+        <div class="label">Utility improvement on<br>dairy-free yogurt / cottage cheese<br>(10 batched iterations each)</div>
       </div>
       <div class="key-number">
         <div class="number">0.992</div>
@@ -432,7 +432,7 @@
       <div class="contrib-card">
         <h3>FormulateBench and when to delegate to an optimizer</h3>
         <p>
-          To support evaluating formulation methods before costly laboratory work, we introduce FormulateBench, 24 plant-based formulation tasks
+          To support evaluating formulation methods before costly laboratory work, we introduce FormulateBench, 24 sustainable protein formulation tasks
           (14 meat, 10 dairy) grounded in real nutritional targets. We implement the three strategies (direct iterative LLM optimization,
           conventional BO, and EGBO) as fixed pipelines. For every LLM tested, most of the error in its first recipe comes from the concentrations
           rather than the choice of ingredients, which is precisely the part that BO refines in EGBO. In our target setting of batched, noisy
@@ -444,7 +444,7 @@
       <div class="contrib-card">
         <h3>Real-world deployment and human comparison</h3>
         <p>
-          We deploy LLM-guided EGBO with <a href="https://proxyfoods.ai/" target="_blank" rel="noopener noreferrer">Proxy Foods AI</a> to optimize two plant-based dairy products, improving sensory utility, as assessed by a
+          We deploy LLM-guided EGBO with <a href="https://proxyfoods.ai/" target="_blank" rel="noopener noreferrer">Proxy Foods AI</a> to optimize two dairy-free products, improving sensory utility, as assessed by a
           trained human panel, by 29% and 26% in 10 iterations. In a comparison with a professional food scientist given the same laboratory time,
           EGBO reached a best observed utility of 0.992, vs. 0.850.
         </p>
@@ -459,7 +459,7 @@
     <h2 class="section-title">FormulateBench</h2>
     <div class="abstract-text">
       <p>
-        FormulateBench has 24 tasks (14 meat, 10 dairy) in which the goal is to select plant-based ingredients and concentrations to match an
+        FormulateBench has 24 tasks (14 meat, 10 dairy) in which the goal is to select non-animal ingredients and concentrations to match an
         animal product&rsquo;s nutritional profile. The objective is z-score RMSE over eight nutrients, computed from
         <a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener noreferrer">USDA FoodData Central</a>. All methods use the same filtered
         pools of 106 meat or 90 dairy ingredients drawn from <a href="https://www.nectar.org/" target="_blank" rel="noopener noreferrer">NECTAR</a>. The problem&rsquo;s mathematical structure (non-negative least squares)
@@ -510,14 +510,14 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>Plant-based yogurt</strong></td>
+            <td><strong>Dairy-free yogurt</strong></td>
             <td>Consistency, Creaminess, Tanginess, Uniformity</td>
             <td>0.767</td>
             <td>0.992</td>
             <td>29%</td>
           </tr>
           <tr>
-            <td><strong>Plant-based cottage cheese</strong></td>
+            <td><strong>Dairy-free cottage cheese</strong></td>
             <td>Homogeneity, Dispersion Phase, Slipperiness, Sourness, Dairy, Off-Notes</td>
             <td>0.776*</td>
             <td>0.975*</td>
@@ -540,7 +540,7 @@
       <div style="flex:1 1 380px;">
         <div class="results-wrapper">
           <table class="results-table">
-            <caption class="sr-only">Plant-based yogurt per-attribute results</caption>
+            <caption class="sr-only">Dairy-free yogurt per-attribute results</caption>
             <thead>
               <tr><th>Attribute</th><th>Target</th><th>Baseline</th><th>Best</th><th>Error before</th><th>Error after</th></tr>
             </thead>
@@ -554,12 +554,12 @@
           </table>
         </div>
         <p class="figure-caption" style="margin-top:0.75rem;">
-          Overall utility of the plant-based yogurt, as assessed by the median scores of a trained panel of five participants, improved 29% relative to baseline.
+          Overall utility of the dairy-free yogurt, as assessed by the median scores of a trained panel of five participants, improved 29% relative to baseline.
         </p>
       </div>
       <div class="figure-container" style="flex:0 1 300px;margin:0;">
-        <img src="static/images/best_yogurt.jpg" alt="Photo of the best plant-based yogurt formulation, from iteration 7, recipe 3." loading="lazy">
-        <p class="figure-caption" style="margin-top:0.75rem;">Best plant-based yogurt formulation (iteration 7, recipe 3).</p>
+        <img src="static/images/best_yogurt.jpg" alt="Photo of the best dairy-free yogurt formulation, from iteration 7, recipe 3." loading="lazy">
+        <p class="figure-caption" style="margin-top:0.75rem;">Best dairy-free yogurt formulation (iteration 7, recipe 3).</p>
       </div>
     </div>
   </div>
@@ -573,7 +573,7 @@
     <div class="abstract-text" style="margin-bottom:2rem;">
       <p>
         We compare EGBO with a professional human food scientist (HFS) on the yogurt task. HFS had prior experience in recipe formulation but
-        no prior experience specifically with plant-based dairy, to avoid the situation of HFS simply reproducing a suitable recipe from memory.
+        no prior experience specifically with dairy-free products, to avoid the situation of HFS simply reproducing a suitable recipe from memory.
         This mirrors the setting of a company entering a new product category rather than reproducing a known recipe. HFS had unrestricted
         internet and literature access, and did not have access to EGBO&rsquo;s suggestions or results.
       </p>
@@ -644,7 +644,7 @@
     </div>
 
     <p class="figure-caption" style="margin-top:1rem;">
-      <strong>Human comparison on plant-based yogurt.</strong> We first compare the overall workflows under the same approximate laboratory
+      <strong>Human comparison on dairy-free yogurt.</strong> We first compare the overall workflows under the same approximate laboratory
       time budget; the same-start comparison isolates the refinement step. EGBO&rsquo;s refinement includes two initial space-filling batches.
     </p>
 
