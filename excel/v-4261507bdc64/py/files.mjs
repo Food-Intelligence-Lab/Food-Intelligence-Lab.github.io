@@ -1,0 +1,1 @@
+export const files = {"pyodide.asm.wasm":9597892,"pyodide-lock.json":111328,"python_stdlib.zip":4510921,"egbo.zip":99605,"scipy-1.18.0-cp314-cp314-pyemscripten_2026_0_wasm32.whl":12241148,"numpy-2.4.6-cp314-cp314-pyemscripten_2026_0_wasm32.whl":3301320};
