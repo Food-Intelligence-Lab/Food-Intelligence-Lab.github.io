@@ -1,0 +1,9 @@
+Food Optimizer for Excel runs these programs, unchanged apart from leaving out unused parts and translating Python source to bytecode.
+
+Pyodide        MPL-2.0        source: https://github.com/pyodide/pyodide
+Python         PSF-2.0        https://docs.python.org/3/license.html
+NumPy          BSD-3-Clause   https://github.com/numpy/numpy/blob/main/LICENSE.txt
+SciPy          BSD-3-Clause   https://github.com/scipy/scipy/blob/main/LICENSE.txt
+OpenBLAS       BSD-3-Clause   https://github.com/OpenMathLib/OpenBLAS/blob/develop/LICENSE
+
+The full NumPy and SciPy licenses are inside their .whl files, which open as zip files.
